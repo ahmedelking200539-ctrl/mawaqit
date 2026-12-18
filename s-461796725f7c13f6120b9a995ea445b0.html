@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>أرقام الصفحة</title>
+<style>
+  :root{--bg:#0C1311;--ink:#EDE7D9;--ink2:#9AA9A2;--accent:#19C99A;--line:#243C31}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;
+    display:flex;align-items:center;justify-content:center;padding:24px}
+  .box{width:100%;max-width:420px}
+  h1{margin:0 0 4px;font-size:20px}
+  .sub{margin:0 0 22px;font-size:12.5px;color:var(--ink2);line-height:1.8}
+  .card{background:#16211D;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:12px}
+  .lbl{font-size:13px;color:var(--ink2)}
+  .num{font-size:40px;font-weight:700;color:var(--accent);line-height:1.2;margin-top:6px}
+  .note{margin-top:18px;font-size:11.5px;line-height:1.9;color:#6F8078}
+  button{margin-top:14px;width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);
+    background:rgba(255,255,255,.05);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>أرقام صفحة التحميل</h1>
+  <p class="sub">صفحة خاصة، لا رابط لها من الصفحة العامة، ولا تُفهرس في محركات البحث.</p>
+  <div class="card"><div class="lbl">مرات فتح الصفحة</div><div class="num" id="opens">—</div></div>
+  <div class="card"><div class="lbl">مرات الضغط على «تحميل التطبيق»</div><div class="num" id="dls">—</div></div>
+  <button type="button" id="rf">تحديث</button>
+  <p class="note">الأرقام تقديرية: مانع الإعلانات يمنع بعض العدّ، والضغط على الزر ليس تثبيتًا مؤكدًا، والخدمة التي تعدّ مجانية وقد تنقطع. آخر تحديث: <span id="at">—</span></p>
+</div>
+<script>
+(function(){
+  var B = "https://abacus.jasoncameron.dev/get/mawaqit-app/";
+  function n(x){ return Number(x).toLocaleString("ar-EG"); }
+  function load(){
+    ["page-opens:opens","downloads:dls"].forEach(function(pair){
+      var k = pair.split(":")[0], el = document.getElementById(pair.split(":")[1]);
+      fetch(B + k + "?t=" + Date.now(), {cache:"no-store"})
+        .then(function(r){ return r.json(); })
+        .then(function(j){ el.textContent = n(j.value); })
+        .catch(function(){ el.textContent = "تعذّر"; });
+    });
+    document.getElementById("at").textContent = new Date().toLocaleString("ar-EG");
+  }
+  document.getElementById("rf").addEventListener("click", load);
+  load();
+})();
+</script>
+</body>
+</html>

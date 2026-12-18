@@ -1,0 +1,21 @@
+const puppeteer=require('puppeteer-core');
+(async()=>{
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox']});
+const p=await b.newPage();
+await p.setViewport({width:390,height:844,deviceScaleFactor:2});
+const hits=[],errs=[];
+p.on('request',r=>{ if(r.url().includes('abacus')) hits.push(r.url().replace('https://abacus.jasoncameron.dev/hit/','')); });
+p.on('pageerror',e=>errs.push(e.message));
+p.on('requestfailed',r=>errs.push('reqfail '+r.url().slice(0,90)));
+await p.goto('https://ahmedelking200539-ctrl.github.io/mawaqit/',{waitUntil:'networkidle2',timeout:60000});
+await new Promise(r=>setTimeout(r,1500));
+const info=await p.evaluate(()=>({title:document.title,h:document.body.scrollHeight,btn:document.querySelector('.cta').href,btnText:document.querySelector('.btn').textContent.trim(),chips:document.querySelectorAll('.chips li').length,steps:document.querySelectorAll('.steps li').length,overflowX:document.documentElement.scrollWidth>window.innerWidth}));
+await p.screenshot({path:'/downloads/shots/LP-live-phone.png'});
+await p.screenshot({path:'/downloads/shots/LP-live-full.png',fullPage:true});
+const wait=p.waitForResponse(r=>r.url().includes('Mawaqit.apk'),{timeout:40000}).catch(()=>null);
+await p.click('#dl');
+const r2=await wait;
+await new Promise(r=>setTimeout(r,800));
+console.log(JSON.stringify({info,hits,errs,apkStatus:r2?r2.status():null,apkUrl:r2?r2.url():null,apkLen:r2?r2.headers()['content-length']:null},null,1));
+await b.close();
+})();
