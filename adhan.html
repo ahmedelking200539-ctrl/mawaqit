@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0E18">
+<title>الأذان</title>
+<style>
+  @font-face{font-family:"PlexAr";src:url("fonts/plex-400-ar.woff2") format("woff2");font-weight:400;font-display:block}
+  @font-face{font-family:"PlexAr";src:url("fonts/plex-500-ar.woff2") format("woff2");font-weight:500;font-display:block}
+  @font-face{font-family:"PlexAr";src:url("fonts/plex-600-ar.woff2") format("woff2");font-weight:600;font-display:block}
+  @font-face{font-family:"PlexAr";src:url("fonts/plex-700-ar.woff2") format("woff2");font-weight:700;font-display:block}
+
+  /* everything is measured in the mockup's own pixels: 1 unit = 1 px of the 941-wide screen */
+  :root{
+    --u: calc(100vw / 941);
+    --gold:#E9C489;
+    --gold-deep:#DAAF6D;
+    --cream:#EAE6DC;
+    --muted:#A8ADB3;
+    --edge:#8E8A86;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0;overflow:hidden;background:#0A0E18}
+  body{
+    font-family:"PlexAr","IBM Plex Sans Arabic",system-ui,"Noto Naskh Arabic",sans-serif;
+    font-feature-settings:"tnum" 1;
+    -webkit-font-smoothing:antialiased;
+    user-select:none;
+    color:var(--cream);
+  }
+  #screen{
+    position:relative;height:100%;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,#0B111B 0%,#0E1420 26%,#121620 62%,#191B26 100%);
+  }
+
+  /* ---------- his artwork, top ---------- */
+  .art-top{position:relative;flex:0 0 auto;line-height:0}
+  .art-top img{width:100%;height:auto;display:block;
+    -webkit-mask-image:linear-gradient(180deg,#000 93%,rgba(0,0,0,.45) 98%,transparent 100%);
+            mask-image:linear-gradient(180deg,#000 93%,rgba(0,0,0,.45) 98%,transparent 100%)}
+  .hit{position:absolute;border:0;background:transparent;padding:0;margin:0;cursor:pointer}
+  #hitX{right:3.2%;top:5.0%;width:7.4%;height:7.2%}
+
+  /* ---------- middle: card + play, rebuilt ---------- */
+  .mid{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+       justify-content:flex-start;align-items:center;padding:0}
+  .sp{flex:1 1 0;min-height:calc(8 * var(--u))}
+  .sp.s1{flex-grow:1}
+  .sp.s3{flex-grow:1.05}
+
+  .card{
+    width:78.6%;height:calc(148 * var(--u));
+    border:calc(1.2 * var(--u)) solid rgba(168,162,155,.62);
+    border-radius:calc(40 * var(--u));
+    background:linear-gradient(180deg,rgba(13,16,21,.92),rgba(9,12,17,.94));
+    box-shadow:0 calc(8 * var(--u)) calc(26 * var(--u)) rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.03);
+    display:flex;align-items:center;direction:ltr;
+    padding:0 calc(30 * var(--u)) 0 calc(50 * var(--u));
+  }
+  .card .ico{flex:0 0 auto;width:calc(95 * var(--u));height:calc(100 * var(--u));margin-right:calc(50 * var(--u));display:flex;align-items:center;justify-content:center}
+  .card .ico svg{width:100%;height:100%}
+  .card .vr{flex:0 0 auto;width:calc(1 * var(--u));height:calc(100 * var(--u));background:rgba(206,201,194,.42)}
+  .card .mid-col{flex:1 1 auto;direction:rtl;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(6 * var(--u))}
+  .card .lbl{font-size:calc(27 * var(--u));font-weight:500;color:#B6BBC1;letter-spacing:.02em}
+  .card .nm{font-size:calc(43 * var(--u));font-weight:600;color:#E2B778;line-height:1.12}
+  .card .right{flex:0 0 auto;width:calc(190 * var(--u));direction:rtl;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(4 * var(--u))}
+  .card .clock{width:calc(38 * var(--u));height:calc(38 * var(--u));opacity:.95}
+  .card .tm{font-size:calc(46 * var(--u));font-weight:500;color:#EFEBE2;line-height:1;display:flex;align-items:baseline;gap:calc(9 * var(--u))}
+  .card .tm .sfx{font-size:calc(31 * var(--u));font-weight:400;color:#D3CFC6}
+
+  /* ---------- play ---------- */
+  .playwrap{position:relative;flex:0 0 auto;width:calc(175 * var(--u));height:calc(175 * var(--u));
+            display:flex;align-items:center;justify-content:center}
+  .arc{position:absolute;border-radius:50%;border:calc(1.6 * var(--u)) solid rgba(196,146,86,.10)}
+  .arc.a1{width:calc(330 * var(--u));height:calc(330 * var(--u))}
+  .arc.a2{width:calc(250 * var(--u));height:calc(250 * var(--u));border-color:rgba(200,150,90,.13)}
+  .play{
+    position:relative;width:calc(175 * var(--u));height:calc(175 * var(--u));border-radius:50%;
+    border:calc(4.2 * var(--u)) solid #F3C689;
+    background:radial-gradient(72% 72% at 50% 38%, #211A14 0%, #100D0C 58%, #080808 100%);
+    box-shadow:0 0 calc(10 * var(--u)) rgba(247,186,110,.80), 0 0 calc(24 * var(--u)) rgba(244,172,92,.42),
+               0 0 calc(46 * var(--u)) rgba(240,160,80,.22), 0 0 calc(80 * var(--u)) rgba(238,150,70,.10),
+               inset 0 0 calc(22 * var(--u)) rgba(240,170,95,.12);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:transform .12s ease, opacity .2s ease;
+  }
+  .play:active{transform:scale(.97)}
+  .play.dim{opacity:.55}
+  .bars{display:flex;gap:calc(14 * var(--u))}
+  .bars i{display:block;width:calc(13 * var(--u));height:calc(45 * var(--u));border-radius:calc(6 * var(--u));
+           background:linear-gradient(180deg,#F8DCA8,#EFC183)}
+  .tri{width:0;height:0;border-style:solid;border-width:calc(23 * var(--u)) 0 calc(23 * var(--u)) calc(38 * var(--u));
+       border-color:transparent transparent transparent #F5D49B;margin-right:calc(-6 * var(--u))}
+  .tick{width:calc(52 * var(--u));height:calc(52 * var(--u));stroke:#F5D49B;stroke-width:2.4;fill:none;
+        stroke-linecap:round;stroke-linejoin:round}
+  .mute{width:calc(52 * var(--u));height:calc(52 * var(--u));stroke:#E7C89A;stroke-width:2;fill:none;
+        stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+  .pulse{position:absolute;width:calc(175 * var(--u));height:calc(175 * var(--u));border-radius:50%;
+         border:calc(2 * var(--u)) solid rgba(242,211,160,.5);animation:pl 2.8s ease-out infinite;pointer-events:none}
+  @keyframes pl{0%{transform:scale(1);opacity:.45}70%{transform:scale(1.42);opacity:0}100%{opacity:0}}
+
+  /* ---------- his artwork, bottom ---------- */
+  .art-bottom{position:relative;flex:0 0 auto;line-height:0;margin-top:auto}
+  .art-bottom img{width:100%;height:auto;display:block;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.6) 7%,#000 16%,#000 100%);
+            mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.6) 7%,#000 16%,#000 100%)}
+  #hitSnooze{right:29.4%;top:4.9%;width:41.5%;height:26%}
+  #hitClose{right:28.3%;top:40.7%;width:43.5%;height:24.5%}
+
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div id="screen">
+
+  <div class="art-top">
+    <img src="adhan-top.jpg" alt="">
+    <button class="hit" id="hitX" aria-label="إغلاق"></button>
+  </div>
+
+  <div class="mid">
+    <div class="sp s1"></div>
+    <div class="card">
+      <div class="ico">
+        <svg viewBox="0 0 96 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F6DCA8"/><stop offset="1" stop-color="#D3A468"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#g1)">
+            <rect x="3" y="88" width="90" height="4.6" rx="2.3"/>
+            <rect x="13" y="58" width="11" height="30" rx="2"/>
+            <path d="M13 58 q5.5 -11 11 0 Z"/>
+            <rect x="17.6" y="46.5" width="1.8" height="5"/>
+            <circle cx="18.5" cy="45.4" r="1.7"/>
+            <rect x="72" y="58" width="11" height="30" rx="2"/>
+            <path d="M72 58 q5.5 -11 11 0 Z"/>
+            <rect x="76.6" y="46.5" width="1.8" height="5"/>
+            <circle cx="77.5" cy="45.4" r="1.7"/>
+            <path d="M27 88 L27 47 q21 -31 42 0 L69 88 Z"/>
+            <path d="M40 88 L40 67 q8 -10 16 0 L56 88 Z" fill="#0B0E13"/>
+            <rect x="47.2" y="27" width="1.7" height="9"/>
+            <path d="M48 12 a7.4 7.4 0 1 0 5.7 12 a9 9 0 1 1 -5.7 -12 Z"/>
+          </g>
+        </svg>
+      </div>
+      <div class="vr"></div>
+      <div class="mid-col">
+        <div class="lbl">الصلاة القادمة</div>
+        <div class="nm" id="pName">المغرب</div>
+      </div>
+      <div class="vr"></div>
+      <div class="right">
+        <svg class="clock" viewBox="0 0 24 24" fill="none" stroke="#E9C489" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.2"/><path d="M12 6.8 L12 12.3 L15.4 14" stroke-linecap="round"/>
+        </svg>
+        <div class="tm"><span id="pClock">5:12</span><span class="sfx" id="pSuffix">م</span></div>
+      </div>
+    </div>
+
+    <div class="sp"></div>
+
+    <div class="playwrap">
+      <div class="arc a1"></div>
+      <div class="arc a2"></div>
+      <div class="play" id="play" role="button" aria-label="إيقاف مؤقت">
+        <span class="pulse hidden" id="pulse"></span>
+        <span class="bars" id="bars"><i></i><i></i></span>
+        <span class="tri hidden" id="tri"></span>
+        <svg class="tick hidden" id="tick" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+        <svg class="mute hidden" id="mute" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 9.5 20 14M20 9.5 15.5 14"/></svg>
+      </div>
+    </div>
+    <div class="sp s3"></div>
+  </div>
+
+  <div class="art-bottom">
+    <img src="adhan-bottom.jpg" alt="">
+    <button class="hit" id="hitSnooze" aria-label="تذكير بعد ٥ دقائق"></button>
+    <button class="hit" id="hitClose" aria-label="إغلاق"></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var A = {prayer:"المغرب", clock:"5:12 م", state:"playing", sound:true};
+  var el = {
+    pName:document.getElementById("pName"),
+    pClock:document.getElementById("pClock"),
+    pSuffix:document.getElementById("pSuffix"),
+    bars:document.getElementById("bars"), tri:document.getElementById("tri"),
+    tick:document.getElementById("tick"), mute:document.getElementById("mute"),
+    play:document.getElementById("play"), pulse:document.getElementById("pulse")
+  };
+  function native(){ return (window.AndroidAdhan && typeof window.AndroidAdhan === "object") ? window.AndroidAdhan : null; }
+  function paint(){
+    el.pName.textContent = A.prayer || "";
+    var c = (A.clock || "").trim(), m = c.match(/^(.*)\s+(\S+)$/);
+    if (m) { el.pClock.textContent = m[1]; el.pSuffix.textContent = m[2]; }
+    else { el.pClock.textContent = c; el.pSuffix.textContent = ""; }
+
+    var st = A.state || "playing";
+    var silent = (A.sound === false);
+    el.bars.classList.toggle("hidden", silent || st !== "playing");
+    el.tri.classList.toggle("hidden", silent || st !== "paused");
+    el.tick.classList.toggle("hidden", silent || st !== "ended");
+    el.mute.classList.toggle("hidden", !silent);
+    el.pulse.classList.toggle("hidden", silent || st !== "playing");
+    el.play.classList.toggle("dim", silent || st === "ended");
+    el.play.style.cursor = silent ? "default" : "pointer";
+    el.play.setAttribute("aria-label", st === "paused" ? "متابعة" : (silent ? "أذان صامت" : "إيقاف مؤقت"));
+  }
+  window.setAdhan = function(d){
+    if (!d) return;
+    if (typeof d.prayer === "string" && d.prayer) A.prayer = d.prayer;
+    if (typeof d.clock === "string" && d.clock) A.clock = d.clock;
+    if (typeof d.state === "string") A.state = d.state;
+    if (typeof d.sound === "boolean") A.sound = d.sound;
+    paint();
+  };
+  el.play.addEventListener("click", function(){
+    if (A.sound === false) return;
+    var n = native();
+    if (n){ var r = n.toggle(); if (typeof r === "string"){ try { window.setAdhan(JSON.parse(r)); } catch(e){} } return; }
+    A.state = A.state === "paused" ? "playing" : "paused"; paint();
+  });
+  document.getElementById("hitSnooze").addEventListener("click", function(){
+    var n = native(); if (n) n.snooze(5);
+  });
+  document.getElementById("hitClose").addEventListener("click", function(){
+    var n = native(); if (n) n.close();
+  });
+  document.getElementById("hitX").addEventListener("click", function(){
+    var n = native(); if (n) n.close();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

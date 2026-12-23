@@ -1,0 +1,42 @@
+Adhan recordings shipped in this build
+======================================
+
+1. أذان الحرم المكي — الشيخ حسان زبيدي  (res/raw/adhan_1.m4a, 3:03)
+   Source: Internet Archive item "Makkah-Azan"
+   https://archive.org/details/Makkah-Azan
+   Licence: none stated on the item.
+
+2. أذان الحرم المكي — الشيخ فاروق حضراوي  (res/raw/adhan_2.m4a, 3:40)
+   Source: Internet Archive item "Makkah-Azan"
+   https://archive.org/details/Makkah-Azan
+   Licence: none stated on the item.
+
+3. أذان المسجد النبوي — أذان الفجر  (res/raw/adhan_3.m4a, 4:20, trimmed from 5:04)
+   Source: Internet Archive item "31813MadinahFajrAdhanSheikhSunbul"
+   https://archive.org/details/31813MadinahFajrAdhanSheikhSunbul
+   Licence: none stated on the item. This is a Fajr adhan and contains
+   "الصلاة خير من النوم".
+
+All three were re-encoded to AAC mono 30 kbps, loudness normalised to -16 LUFS,
+with leading and trailing silence trimmed.
+
+These three recordings are NOT licensed for distribution. They are included in a
+private build for one user. They must be replaced with licensed recordings before
+this application is published or distributed to anyone else.
+
+Licensed alternatives that were verified and not used, because the user rejected
+them as too short:
+- "Beautiful adhan" - CC0, 2:34, Wikimedia Commons, author Adam-synagda
+- "Azan" - CC BY-SA 4.0, 3:03, Wikimedia Commons, author Andrewler
+
+--- 1.7.10 additions -------------------------------------------------------
+adhan_4.m4a  "The Adhan - Muslim Call to Prayer" by Aaqib Azeez (Atcovi),
+             Wikimedia Commons, licence CC0 1.0 (public domain dedication).
+             https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3
+adhan_5.m4a  "Llamada a oración Mezquita Hassan II" (call to prayer, Hassan II
+             Mosque, Casablanca), Wikimedia Commons, licence CC BY-SA 4.0,
+             author Fraguando. Attribution and share-alike required on
+             redistribution: https://commons.wikimedia.org/wiki/File:Llamada_a_oraci%C3%B3n_Mezquita_Hassan_II.wav
+All five files were re-encoded to AAC-LC mono 24 kHz 24 kbps, loudness
+normalised to -16 LUFS, leading and trailing silence trimmed. The three
+original files remain from archive.org with no licence stated.
