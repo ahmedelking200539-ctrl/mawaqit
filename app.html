@@ -2341,8 +2341,8 @@ body.on-tasbih #bgscene{opacity:0}
         : '<button class="btn" style="border:0;border-radius:11px;background:var(--accent);color:#fff;font-family:inherit;font-size:12.5px;font-weight:600;padding:8px 14px" onclick="act(\'battery\',\'\',\'\')">السماح</button>') +
       '</div>';
     perm += '<div class="item"><div class="grow"><div class="t">شاشة الأذان</div><div class="s">' +
-      (S.fullScreen ? "مسموحة — الشاشة تفتح وحدها عند كل أذان"
-        : "غير مسموحة — يظهر إشعار فقط بدون شاشة كاملة") + '</div></div>' +
+      (S.fullScreen ? "مسموحة — تفتح وحدها والهاتف مقفل أو نائم، وإن كنت تستخدمه يصلك إشعار بارز بزر «شاشة الأذان»"
+        : "غير مسموحة — يصلك إشعار بزر «شاشة الأذان» بدون فتح الشاشة تلقائيًا") + '</div></div>' +
       (S.fullScreen ? '<svg class="chev" style="stroke:var(--accent)" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>'
         : '<button class="btn" style="border:0;border-radius:11px;background:var(--accent);color:#fff;font-family:inherit;font-size:12.5px;font-weight:600;padding:8px 14px" onclick="act(\'fullscreen\',\'\',\'\')">تفعيل</button>') +
       '</div>';
@@ -4856,8 +4856,8 @@ body.on-tasbih #bgscene{opacity:0}
     go: go,
     state: function(){ return S; }
   };
-  var APP_VERSION = "1.8.28";           // build that this page belongs to
-  var APP_VERSION_CODE = 53;            // must match versionCode in build.gradle
+  var APP_VERSION = "1.8.29";           // build that this page belongs to
+  var APP_VERSION_CODE = 54;            // must match versionCode in build.gradle
   var APP_PKG_VERSION = "";            // installed package version, pushed from native
   function verText(){
     return APP_PKG_VERSION ? APP_PKG_VERSION : "غير معروف";
