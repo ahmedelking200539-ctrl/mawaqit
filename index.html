@@ -54,7 +54,7 @@
   <img class="mark" src="img/pack/logo_mark.png" alt="مسلم">
   <h1>مسلم</h1>
   <p class="tag">مواقيت الصلاة لمصر، تُحسب بالكامل على جهازك من إحداثيات موقعك. بدون حساب وبدون إعلانات.</p>
-  <p class="meta">الإصدار <b id="ver">1.8.28</b> · <b id="size">85.5</b> ميجابايت · أندرويد</p>
+  <p class="meta">الإصدار <b id="ver">1.8.29</b> · <b id="size">85.5</b> ميجابايت · أندرويد</p>
 
   <a class="dl" href="Mawaqit.apk" download>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -73,9 +73,16 @@
   <p class="foot">التطبيق لمصر · القرآن والأذكار والمسبحة والقبلة</p>
 </div>
 <script>
-  // the version comes from the same file the app reads, so the page never drifts
+  // Both numbers are read from the files the button and the app actually use, so the page
+  // cannot drift from the build: the version from version.json, the size from the APK's own
+  // content-length. The values written in the HTML are a fallback for a browser with no
+  // JavaScript and are refreshed by site/sync-landing.py before every push.
   fetch('version.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(v){
     if (v && v.name){ var e=document.getElementById('ver'); if(e) e.textContent=v.name; }
+  }).catch(function(){});
+  fetch('Mawaqit.apk', {method:'HEAD', cache:'no-store'}).then(function(r){
+    var n = parseInt(r.headers.get('content-length'), 10);
+    if (n > 0){ var e = document.getElementById('size'); if (e) e.textContent = (n / 1048576).toFixed(1); }
   }).catch(function(){});
 </script>
 </body>
