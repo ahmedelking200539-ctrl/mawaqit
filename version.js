@@ -1,1 +1,1 @@
-window.__MQ_LATEST = {"code": 54, "name": "1.8.29", "url": "https://ahmedelking200539-ctrl.github.io/mawaqit/"};
+window.__MQ_LATEST = {"code": 54, "name": "1.8.29", "url": "https://ahmedelking200539-ctrl.github.io/mawaqit/", "apk": "https://github.com/ahmedelking200539-ctrl/mawaqit/releases/download/v1.8.29/Mawaqit-1.8.29.apk"};

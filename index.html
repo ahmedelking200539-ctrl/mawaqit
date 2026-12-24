@@ -84,9 +84,9 @@
   fetch('version.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(v){
     if (!v || !v.name) return;
     var e = document.getElementById('ver'); if (e) e.textContent = v.name;
+    // the exact asset URL comes from the data, never assembled here
     var a = document.querySelector('.dl');
-    if (a) a.href = 'https://github.com/ahmedelking200539-ctrl/mawaqit/releases/download/v' +
-      v.name + '/Mawaqit-' + v.name + '.apk';
+    if (a && v.apk) a.href = v.apk;
   }).catch(function(){});
 </script>
 </body>

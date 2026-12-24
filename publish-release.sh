@@ -35,3 +35,4 @@ else
 fi
 
 python3 sync-landing.py
+python3 verify_landing.py
