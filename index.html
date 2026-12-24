@@ -56,7 +56,7 @@
   <p class="tag">مواقيت الصلاة لمصر، تُحسب بالكامل على جهازك من إحداثيات موقعك. بدون حساب وبدون إعلانات.</p>
   <p class="meta">الإصدار <b id="ver">1.8.29</b> · <b id="size">85.5</b> ميجابايت · أندرويد</p>
 
-  <a class="dl" href="Mawaqit.apk" download>
+  <a class="dl" href="https://github.com/ahmedelking200539-ctrl/mawaqit/releases/download/v1.8.29/Mawaqit-1.8.29.apk" download>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 3.5v11.5"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 17.5v1.8a1.7 1.7 0 0 0 1.7 1.7h11.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/>
     </svg>
@@ -77,12 +77,16 @@
   // cannot drift from the build: the version from version.json, the size from the APK's own
   // content-length. The values written in the HTML are a fallback for a browser with no
   // JavaScript and are refreshed by site/sync-landing.py before every push.
+  // The button serves the GitHub Release asset for the current version, so the download is
+  // counted server-side and no visitor data leaves GitHub. The href is derived from
+  // version.json at load; the size is measured from that exact URL by site/sync-landing.py
+  // at publish time, because a browser cannot read a cross-origin asset's length.
   fetch('version.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(v){
-    if (v && v.name){ var e=document.getElementById('ver'); if(e) e.textContent=v.name; }
-  }).catch(function(){});
-  fetch('Mawaqit.apk', {method:'HEAD', cache:'no-store'}).then(function(r){
-    var n = parseInt(r.headers.get('content-length'), 10);
-    if (n > 0){ var e = document.getElementById('size'); if (e) e.textContent = (n / 1048576).toFixed(1); }
+    if (!v || !v.name) return;
+    var e = document.getElementById('ver'); if (e) e.textContent = v.name;
+    var a = document.querySelector('.dl');
+    if (a) a.href = 'https://github.com/ahmedelking200539-ctrl/mawaqit/releases/download/v' +
+      v.name + '/Mawaqit-' + v.name + '.apk';
   }).catch(function(){});
 </script>
 </body>
